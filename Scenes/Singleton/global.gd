@@ -37,5 +37,4 @@ func SellStock(amount:int):
 		ChangeDemand(-1)
 
 func UpdateAllUi():
-	for peer in multiplayer.get_peers():
-		main.UpdateUi.rpc_id(peer,money,demand,stock)
+	main.UpdateUi.rpc(money,demand,stock)

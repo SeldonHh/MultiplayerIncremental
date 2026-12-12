@@ -94,10 +94,11 @@ grow_vertical = 2
 text = "Make Money"
 metadata/_edit_use_anchors_ = true
 
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=37387314]
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=37387314 node_paths=PackedStringArray("main")]
 _spawnable_scenes = PackedStringArray("uid://cwlys4jlaxgc7")
 spawn_path = NodePath("..")
 script = ExtResource("5_p6jpk")
+main = NodePath("..")
 network_player = ExtResource("6_2a143")
 
 [connection signal="pressed" from="NetworkUI/VBoxContainer/ConnectToServer" to="NetworkHandler" method="_on_client_pressed"]

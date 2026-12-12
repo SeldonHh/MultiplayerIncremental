@@ -19,7 +19,7 @@ func start_client():
 
 func _on_client_pressed() -> void:
 	start_client()
-	connect_to_server.hide()
+	
 
 func _ready() -> void:
 	if "server" in OS.get_cmdline_args():
