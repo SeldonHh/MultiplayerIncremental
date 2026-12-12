@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://qicirvdr5is3"]
+
+[ext_resource type="Script" uid="uid://dsibilu6wuyd5" path="res://Scenes/demand/demand_ui.gd" id="1_0qc1b"]
+
+[node name="DemandUI" type="Control" unique_id=1555637971]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_0qc1b")
+
+[node name="DemandButton" type="Button" parent="." unique_id=366682484]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.437
+anchor_top = 0.27160493
+anchor_right = 0.586
+anchor_bottom = 0.32000002
+offset_left = 31.575989
+offset_right = -32.07202
+offset_bottom = -0.2559662
+grow_horizontal = 2
+grow_vertical = 2
+text = "Promote the product"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="DemandButton" to="." method="_on_demand_button_pressed"]

@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://b78ohgq7f0l7x"]
+
+[ext_resource type="Script" uid="uid://c87crnjmeswua" path="res://Scenes/Main/main.gd" id="1_qw60k"]
+[ext_resource type="Script" uid="uid://csxf11pa8523n" path="res://Scenes/Main/network_handler.gd" id="2_5yls4"]
+[ext_resource type="Script" uid="uid://bwmcpk3yitalq" path="res://Scenes/Main/multiplayer_spawner.gd" id="5_p6jpk"]
+[ext_resource type="PackedScene" uid="uid://cwlys4jlaxgc7" path="res://Scenes/player/player.tscn" id="6_2a143"]
+
+[node name="Main" type="Control" unique_id=360807517 node_paths=PackedStringArray("money_label", "demand_label", "stock_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qw60k")
+money_label = NodePath("MoneyLabel")
+demand_label = NodePath("DemandLabel")
+stock_label = NodePath("StockLabel")
+
+[node name="NetworkHandler" type="Node" parent="." unique_id=677718102 node_paths=PackedStringArray("connect_to_server")]
+script = ExtResource("2_5yls4")
+connect_to_server = NodePath("../NetworkUI/VBoxContainer/ConnectToServer")
+
+[node name="NetworkUI" type="Control" parent="." unique_id=314356968]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NetworkUI" unique_id=1288280601]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="ConnectToServer" type="Button" parent="NetworkUI/VBoxContainer" unique_id=1508542197]
+layout_mode = 2
+text = "Client"
+
+[node name="MoneyLabel" type="Label" parent="." unique_id=1864960709]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4751875
+anchor_top = 0.060185187
+anchor_right = 0.536
+anchor_bottom = 0.096
+offset_left = -0.41601563
+offset_right = 0.5279541
+offset_bottom = -0.20800018
+grow_horizontal = 2
+text = "Money: 0.0"
+metadata/_edit_use_anchors_ = true
+
+[node name="DemandLabel" type="Label" parent="." unique_id=198162928]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.025173612
+anchor_top = 0.041666668
+anchor_right = 0.109000005
+anchor_bottom = 0.07700001
+offset_right = -12.568008
+offset_bottom = 0.10399628
+text = "Demand: 0.0"
+metadata/_edit_use_anchors_ = true
+
+[node name="StockLabel" type="Label" parent="." unique_id=14098839]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8836806
+anchor_top = 0.049382716
+anchor_right = 0.9739583
+anchor_bottom = 0.084876545
+text = "Stock: 0.0"
+metadata/_edit_use_anchors_ = true
+
+[node name="MainButton" type="Button" parent="." unique_id=940657096]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.46400002
+anchor_top = 0.16203703
+anchor_right = 0.55700004
+anchor_bottom = 0.21000001
+offset_left = -0.52801514
+offset_right = 0.3359375
+offset_bottom = 0.024032593
+grow_horizontal = 2
+grow_vertical = 2
+text = "Make Money"
+metadata/_edit_use_anchors_ = true
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=37387314]
+_spawnable_scenes = PackedStringArray("uid://cwlys4jlaxgc7")
+spawn_path = NodePath("..")
+script = ExtResource("5_p6jpk")
+network_player = ExtResource("6_2a143")
+
+[connection signal="pressed" from="NetworkUI/VBoxContainer/ConnectToServer" to="NetworkHandler" method="_on_client_pressed"]
+[connection signal="pressed" from="MainButton" to="." method="_on_main_button_pressed"]
